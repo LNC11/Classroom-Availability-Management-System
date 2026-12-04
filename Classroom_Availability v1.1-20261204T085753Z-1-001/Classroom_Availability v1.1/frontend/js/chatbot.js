@@ -14,7 +14,7 @@
   var isOpen = false;
   var busy = false;
 
-  // quick questions (FAQ): always shown above the message box
+  // quick questions (FAQ): shown in the chat, and again after every reply
   var isStudent = Auth.user.role === "student";
   var SUGGESTIONS = ["Which rooms are free right now?", "Where are the professors right now?",
                      "Which room can I use for theatre practice?", "What is booked today?"]
@@ -109,21 +109,10 @@
   form.appendChild(input);
   form.appendChild(sendBtn);
 
-  var faq = el("div", "cb-faq");
-  faq.setAttribute("role", "group");
-  faq.setAttribute("aria-label", "Suggested questions");
-  SUGGESTIONS.forEach(function (text) {
-    var chip = el("button", "cb-chip", text);
-    chip.type = "button";
-    chip.addEventListener("click", function () { send(text); });
-    faq.appendChild(chip);
-  });
-
   var note = el("p", "cb-note", "AI can make mistakes. Always check the room list on the page.");
 
   panel.appendChild(head);
   panel.appendChild(list);
-  panel.appendChild(faq);
   panel.appendChild(form);
   panel.appendChild(note);
   document.body.appendChild(launcher);
@@ -147,6 +136,25 @@
     return row;
   }
 
+  function removeChips() {
+    var chips = list.querySelector(".cb-chips");
+    if (chips) chips.remove();
+  }
+
+  // the suggested questions: always the last thing in the chat
+  function drawChips() {
+    removeChips();
+    var chips = el("div", "cb-chips");
+    SUGGESTIONS.forEach(function (text) {
+      var chip = el("button", "cb-chip", text);
+      chip.type = "button";
+      chip.addEventListener("click", function () { send(text); });
+      chips.appendChild(chip);
+    });
+    list.appendChild(chips);
+    scrollDown();
+  }
+
   function drawWelcome() {
     drawBubble("bot",
       "Hi " + Auth.user.name + "! I'm the Campus Assistant. I can tell you which classrooms are " +
@@ -158,6 +166,7 @@
     list.innerHTML = "";
     drawWelcome();
     messages.forEach(function (m) { drawBubble(m.who, m.text, m.kind); });
+    drawChips();
   }
 
   var typingRow = null;
@@ -234,6 +243,7 @@
     if (text === "" || busy) return;
     if (text.length > MAX_LEN) text = text.slice(0, MAX_LEN);
 
+    removeChips();
     messages.push({ who: "user", text: text });
     drawBubble("user", text);
     input.value = "";
@@ -258,6 +268,7 @@
       drawBubble(m.who, m.text, m.kind);
     }).then(function () {
       setBusy(false);
+      drawChips();
       save();
       if (isOpen) input.focus();
     });
