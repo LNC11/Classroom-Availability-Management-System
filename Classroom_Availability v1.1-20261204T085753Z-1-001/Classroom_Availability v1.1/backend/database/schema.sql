@@ -12,7 +12,8 @@ CREATE TABLE users (
 CREATE TABLE rooms (
   id       INTEGER PRIMARY KEY AUTOINCREMENT,
   name     TEXT NOT NULL UNIQUE,
-  capacity INTEGER NOT NULL CHECK (capacity > 0)
+  capacity INTEGER NOT NULL CHECK (capacity > 0),
+  features TEXT NOT NULL DEFAULT ''    -- what the room has / is good for (read by the chatbot)
 );
 
 CREATE TABLE bookings (

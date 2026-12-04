@@ -14,10 +14,13 @@
   var isOpen = false;
   var busy = false;
 
+  // quick questions (FAQ): always shown above the message box
   var isStudent = Auth.user.role === "student";
-  var SUGGESTIONS = isStudent
-    ? ["Which rooms are free right now?", "What is booked today?", "Why can't I book a room?"]
-    : ["Which rooms are free right now?", "How do I book a room?", "How do I cancel a booking?"];
+  var SUGGESTIONS = ["Which rooms are free right now?", "Where are the professors right now?",
+                     "Which room can I use for theatre practice?", "What is booked today?"]
+    .concat(isStudent
+      ? ["Why can't I book a room?"]
+      : ["How do I book a room?", "How do I cancel a booking?"]);
 
   /* ---------- small helpers ---------- */
 
@@ -97,7 +100,7 @@
   var input = el("textarea", "cb-input");
   input.rows = 1;
   input.maxLength = MAX_LEN;
-  input.placeholder = "Ask about classrooms...";
+  input.placeholder = "Ask about rooms, bookings or professors...";
   input.setAttribute("aria-label", "Type your message");
   var sendBtn = el("button", "cb-send");
   sendBtn.type = "submit";
@@ -106,10 +109,21 @@
   form.appendChild(input);
   form.appendChild(sendBtn);
 
+  var faq = el("div", "cb-faq");
+  faq.setAttribute("role", "group");
+  faq.setAttribute("aria-label", "Suggested questions");
+  SUGGESTIONS.forEach(function (text) {
+    var chip = el("button", "cb-chip", text);
+    chip.type = "button";
+    chip.addEventListener("click", function () { send(text); });
+    faq.appendChild(chip);
+  });
+
   var note = el("p", "cb-note", "AI can make mistakes. Always check the room list on the page.");
 
   panel.appendChild(head);
   panel.appendChild(list);
+  panel.appendChild(faq);
   panel.appendChild(form);
   panel.appendChild(note);
   document.body.appendChild(launcher);
@@ -133,29 +147,16 @@
     return row;
   }
 
-  function removeChips() {
-    var chips = list.querySelector(".cb-chips");
-    if (chips) chips.remove();
-  }
-
   function drawWelcome() {
     drawBubble("bot",
       "Hi " + Auth.user.name + "! I'm the Campus Assistant. I can tell you which classrooms are " +
-      "free and help you use this website. What do you need?");
-    var chips = el("div", "cb-chips");
-    SUGGESTIONS.forEach(function (text) {
-      var chip = el("button", "cb-chip", text);
-      chip.type = "button";
-      chip.addEventListener("click", function () { send(text); });
-      chips.appendChild(chip);
-    });
-    list.appendChild(chips);
+      "free, what they are being used for, which room suits an activity, where professors are " +
+      "booked, and help you use this website. Tap a question below or type your own.");
   }
 
   function redraw() {
     list.innerHTML = "";
     drawWelcome();
-    if (messages.length > 0) removeChips();
     messages.forEach(function (m) { drawBubble(m.who, m.text, m.kind); });
   }
 
@@ -233,7 +234,6 @@
     if (text === "" || busy) return;
     if (text.length > MAX_LEN) text = text.slice(0, MAX_LEN);
 
-    removeChips();
     messages.push({ who: "user", text: text });
     drawBubble("user", text);
     input.value = "";

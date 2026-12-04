@@ -179,6 +179,20 @@
 }
 .cb-chip:hover { background: var(--accent-soft, #e2f2ee); }
 
+/* ---------- FAQ bar: always visible above the input ---------- */
+.cb-faq {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px 4px;
+  overflow-x: auto;
+  border-top: 1px solid var(--line, #dbe5e2);
+  background: var(--surface, #fff);
+  scrollbar-width: thin;
+}
+.cb-faq .cb-chip { flex: none; white-space: nowrap; }
+.cb-faq + .cb-form { border-top: 0; padding-top: 4px; }
+
 /* ---------- input ---------- */
 .cb-form {
   display: flex;
