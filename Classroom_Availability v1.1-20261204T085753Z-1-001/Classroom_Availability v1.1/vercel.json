@@ -1,7 +1,8 @@
 {
+  "outputDirectory": "frontend",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.py" },
-    { "source": "/", "destination": "/login-system.html" }
+    { "source": "/login-system.html", "destination": "/index.html" }
   ],
   "functions": {
     "api/index.py": { "includeFiles": "backend/**" }
