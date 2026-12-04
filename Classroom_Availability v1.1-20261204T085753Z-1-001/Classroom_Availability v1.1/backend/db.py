@@ -7,6 +7,8 @@ import sqlite3
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "database", "campus.db")
+if os.environ.get("VERCEL"):
+    DB_PATH = "/tmp/campus.db"
 
 
 def get_connection():
