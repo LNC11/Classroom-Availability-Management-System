@@ -4,11 +4,21 @@ import hmac
 import os
 import secrets
 import sqlite3
+from datetime import datetime, timedelta, timezone
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "database", "campus.db")
 if os.environ.get("VERCEL"):
     DB_PATH = "/tmp/campus.db"          # Vercel only allows writing to /tmp
+
+
+# Philippine Time (PHT) is UTC+8 all year (no daylight saving). The server may run in
+# another time zone (Vercel uses UTC), so every "now" in the app comes from here.
+PHT = timezone(timedelta(hours=8))
+
+
+def now_pht():
+    return datetime.now(PHT)
 
 
 def get_connection():

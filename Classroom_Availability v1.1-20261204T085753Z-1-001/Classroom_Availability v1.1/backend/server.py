@@ -8,7 +8,6 @@ import re
 import secrets
 import threading
 import time
-from datetime import date
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 import os
@@ -220,7 +219,7 @@ class Handler(SimpleHTTPRequestHandler):
             raise ApiError(400, "Please select a valid date, start time and end time.")
         if end <= start:
             raise ApiError(400, "End time must be after the start time.")
-        if day < date.today().isoformat():
+        if day < db.now_pht().date().isoformat():
             raise ApiError(400, "You cannot book a date that already passed.")
         try:
             room_id = int(body.get("room_id"))

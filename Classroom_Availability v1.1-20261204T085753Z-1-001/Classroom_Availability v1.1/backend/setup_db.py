@@ -5,7 +5,7 @@
 """
 import os
 import sys
-from datetime import date, timedelta
+from datetime import timedelta
 
 import db
 
@@ -19,7 +19,19 @@ USERS = [
     ("admin",     "admin123",   "Administrator", "admin"),
 ]
 
-ROOMS = [("Room 101", 30), ("Room 102", 25), ("Room 201", 40), ("Computer Lab", 35)]
+# name, capacity, features. EDIT the features text to match your real rooms:
+# the chatbot reads it to decide which room fits which activity.
+ROOMS = [
+    ("Room 101", 30, "Standard classroom with movable chairs and desks (they can be pushed aside "
+                     "to make open floor space), whiteboard and projector."),
+    ("Room 102", 25, "Small classroom with movable chairs and desks and a whiteboard. Good for "
+                     "small groups."),
+    ("Room 201", 40, "Large lecture room with a projector and a big open area at the front."),
+    ("Computer Lab", 35, "Computer laboratory with fixed computers and workstation tables, and a "
+                         "projector. Floor space is taken up by desks and equipment, so it is NOT "
+                         "suitable for activities that need open floor space (theatre, dance, "
+                         "sports, rehearsals)."),
+]
 
 # room, day offset (0 = today), start, end, booked by, purpose
 BOOKINGS = [
@@ -40,11 +52,12 @@ def create_database():
             "INSERT INTO users (username, password_hash, full_name, role) VALUES (?, ?, ?, ?)",
             (username, db.hash_password(password), name, role),
         )
-    for name, capacity in ROOMS:
-        conn.execute("INSERT INTO rooms (name, capacity) VALUES (?, ?)", (name, capacity))
+    for name, capacity, features in ROOMS:
+        conn.execute("INSERT INTO rooms (name, capacity, features) VALUES (?, ?, ?)",
+                     (name, capacity, features))
 
     for room, offset, start, end, by, purpose in BOOKINGS:
-        day = (date.today() + timedelta(days=offset)).isoformat()
+        day = (db.now_pht().date() + timedelta(days=offset)).isoformat()
         conn.execute(
             """INSERT INTO bookings (room_id, booked_by, booking_date, start_time, end_time, purpose)
                VALUES ((SELECT id FROM rooms WHERE name = ?), ?, ?, ?, ?, ?)""",
@@ -54,11 +67,23 @@ def create_database():
     print("Database created:", db.DB_PATH)
 
 
+def migrate():
+    """Upgrades an older campus.db: adds the rooms.features column and fills it in."""
+    conn = db.get_connection()
+    cols = [r["name"] for r in conn.execute("PRAGMA table_info(rooms)")]
+    if "features" not in cols:
+        conn.execute("ALTER TABLE rooms ADD COLUMN features TEXT NOT NULL DEFAULT ''")
+    for name, _capacity, features in ROOMS:
+        conn.execute("UPDATE rooms SET features = ? WHERE name = ? AND features = ''", (features, name))
+    conn.close()
+
+
 def setup(reset=False):
     if reset and os.path.exists(db.DB_PATH):
         os.remove(db.DB_PATH)
     if not os.path.exists(db.DB_PATH):
         create_database()
+    migrate()
 
 
 if __name__ == "__main__":
