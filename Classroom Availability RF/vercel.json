@@ -1,0 +1,10 @@
+{
+  "outputDirectory": "frontend",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/login-system.html", "destination": "/index.html" }
+  ],
+  "functions": {
+    "api/index.py": { "includeFiles": "backend/**" }
+  }
+}
