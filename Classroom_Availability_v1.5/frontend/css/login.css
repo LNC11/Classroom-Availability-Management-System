@@ -114,5 +114,5 @@ input:focus, button:focus-visible { outline: 3px solid var(--accent); outline-of
 .card h1 { text-align: center; }
 .card .sub { text-align: center; }
 @media (prefers-color-scheme: dark) {
-  .login-logo { background: #ffffff; padding: 8px 14px; border-radius: 12px; }
+  .login-logo { filter: brightness(1.9) saturate(1.15); }
 }
