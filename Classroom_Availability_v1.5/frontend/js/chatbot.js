@@ -66,14 +66,13 @@
   var launcher = el("button", "cb-launcher");
   launcher.type = "button";
   launcher.setAttribute("aria-label", "Open chat assistant");
-  launcher.innerHTML = ICON_CHAT;
 
   var panel = el("div", "cb-panel");   // a div on purpose: the site styles every <section>
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", "Campus Assistant chat");
 
   var head = el("div", "cb-head");
-  var avatar = el("div", "cb-avatar", "C");
+  var avatar = el("div", "cb-avatar");
   var title = el("div", "cb-title");
   title.appendChild(el("strong", "", "Campus Assistant"));
   title.appendChild(el("span", "", "Ask about rooms & bookings"));
@@ -126,7 +125,7 @@
 
   function drawBubble(who, text, kind) {
     var row = el("div", "cb-row cb-" + who);
-    if (who === "bot") row.appendChild(el("div", "cb-mini", "C"));
+    if (who === "bot") row.appendChild(el("div", "cb-mini"));
     var bubble = el("div", "cb-bubble" + (kind ? " cb-" + kind : ""));
     if (who === "bot") bubble.innerHTML = format(text);
     else bubble.textContent = text;
@@ -172,7 +171,7 @@
   var typingRow = null;
   function showTyping() {
     typingRow = el("div", "cb-row cb-bot");
-    typingRow.appendChild(el("div", "cb-mini", "C"));
+    typingRow.appendChild(el("div", "cb-mini"));
     var bubble = el("div", "cb-bubble");
     bubble.innerHTML = '<span class="cb-typing" aria-label="Assistant is typing"><i></i><i></i><i></i></span>';
     typingRow.appendChild(bubble);
