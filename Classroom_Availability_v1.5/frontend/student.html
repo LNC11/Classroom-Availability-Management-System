@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Classroom Availability Checker</title>
+  <script src="js/auth.js" data-allow="student"></script>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/classroom.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="KDL RoomFinder">
+        <img class="brand-logo" src="images/logo.png" alt="KDL RoomFinder">
+      </a>
+      <div id="userBar"></div>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="page-title">Find a classroom</h2>
+    <p class="page-sub">Search by date, time and capacity to see which rooms are free (view only).</p>
+
+    <section>
+      <h2>When do you need a room?</h2>
+      <div class="search-grid">
+        <label>Date <input type="date" id="date"></label>
+        <label>From <input type="time" id="start"></label>
+        <label>To <input type="time" id="end"></label>
+        <label>Min. capacity
+          <select id="capacity">
+            <option value="0">Any</option>
+            <option value="25">25+</option>
+            <option value="30">30+</option>
+            <option value="35">35+</option>
+            <option value="40">40+</option>
+          </select>
+        </label>
+        <button type="button" id="checkBtn">Check</button>
+      </div>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section>
+      <div class="section-top">
+        <h2>Classrooms</h2>
+        <p id="summary" class="small-text"></p>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input type="search" id="roomSearch" placeholder="Search rooms, e.g. 101" autocomplete="off" aria-label="Search rooms">
+        </div>
+        <select id="sortSelect" aria-label="Sort rooms">
+          <option value="name">Sort: Room name</option>
+          <option value="free">Sort: Available first</option>
+          <option value="cap-desc">Sort: Largest first</option>
+          <option value="cap-asc">Sort: Smallest first</option>
+        </select>
+        <button type="button" id="clearFilters" class="link-btn">Clear</button>
+      </div>
+      <div class="chips" id="statusChips" role="group" aria-label="Filter by status">
+        <button type="button" class="chip active" data-status="all" aria-pressed="true">All <span class="chip-count">0</span></button>
+        <button type="button" class="chip" data-status="free" aria-pressed="false">Available <span class="chip-count">0</span></button>
+        <button type="button" class="chip" data-status="taken" aria-pressed="false">Occupied <span class="chip-count">0</span></button>
+      </div>
+
+      <div id="roomTable" class="room-grid">
+        <div class="empty-state">Pick a date and time range, then press Check.</div>
+      </div>
+
+      <p class="small-text" style="margin-top:16px">Only professors and admins can book classrooms.</p>
+    </section>
+
+    <section>
+      <div class="section-top">
+        <h2>Bookings on <span id="bookingsDate">selected date</span></h2>
+      </div>
+      <div class="list-search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input type="search" id="bookingSearch" class="list-search" placeholder="Search by room, name or purpose" autocomplete="off" aria-label="Search bookings">
+      </div>
+      <ul id="bookingList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Classroom Availability System</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
