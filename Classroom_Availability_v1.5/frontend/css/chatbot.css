@@ -18,7 +18,7 @@
   box-shadow: 0 6px 18px rgba(16, 40, 36, 0.3);
   transition: transform 0.18s ease, opacity 0.18s ease, background 0.15s ease;
 }
-.cb-launcher:hover { background: var(--accent-dark, #0c5649); transform: scale(1.07); }
+.cb-launcher:hover { transform: scale(1.07); }
 .cb-launcher:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
 .cb-launcher svg { width: 28px; height: 28px; }
 .cb-launcher.cb-hidden { transform: scale(0.4); opacity: 0; pointer-events: none; }
@@ -66,7 +66,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  background: #fff url(../images/chatbot.png) center / 112% no-repeat;
   display: grid;
   place-items: center;
   font-weight: 700;
@@ -80,7 +80,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #fff url(../images/chatbot.png) center / 112% no-repeat;
+  background: #4ade80;
   border: 2px solid var(--accent, #0f6b5c);
 }
 .cb-title { flex: 1; min-width: 0; line-height: 1.2; }
@@ -237,7 +237,6 @@
   .cb-launcher, .cb-head, .cb-icon-btn, .cb-user .cb-bubble, .cb-send, .cb-mini { color: #08201b; }
   .cb-icon-btn:hover { background: rgba(8, 32, 27, 0.15); }
   .cb-icon-btn:focus-visible { outline-color: #08201b; }
-  .cb-avatar { background: rgba(8, 32, 27, 0.18); }
   .cb-bubble.cb-refusal { background: #3a3115; color: #f6e3a1; border-color: #5b4d1f; }
   .cb-panel { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); }
 }
