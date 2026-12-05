@@ -391,7 +391,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .brand-logo { display: block; height: 44px; width: auto; max-width: 60vw; }
 @media (max-width: 480px) { .brand-logo { height: 36px; } }
 @media (prefers-color-scheme: dark) {
-  .brand-logo { background: #ffffff; padding: 4px 10px; border-radius: 10px; }
+  .brand-logo { filter: brightness(1.9) saturate(1.15); }   /* transparent logo, lightened so the dark green stays readable */
 }
 
 /* ---------- admin: manage schedule ---------- */
