@@ -153,9 +153,14 @@ class Handler(SimpleHTTPRequestHandler):
 
     def run_api(self, method):
         url = urlparse(self.path)
+        path, query = url.path, parse_qs(url.query)
+        # On Vercel the rewrite in vercel.json sends every /api/... request to
+        # /api/index.py, so the real route arrives in the "route" query value.
+        if "route" in query:
+            path = "/api/" + query.pop("route")[0].strip("/")
         conn = db.get_connection()
         try:
-            data = self.route(method, url.path, parse_qs(url.query), conn)
+            data = self.route(method, path, query, conn)
             self.send_json(200, data)
         except ApiError as e:
             self.send_json(e.status, {"error": e.message, **e.extra})
