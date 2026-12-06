@@ -129,6 +129,35 @@
       <ul id="adminRoomList"></ul>
     </section>
 
+    <section id="accountsPanel" class="hidden">
+      <div class="section-top">
+        <h2>Manage accounts</h2>
+        <p class="small-text">Admin only: create student and professor logins. They are saved in the database.</p>
+      </div>
+      <div class="admin-grid">
+        <label>Role
+          <select id="accRole">
+            <option value="student">Student</option>
+            <option value="professor">Professor</option>
+          </select>
+        </label>
+        <label>Username / ID
+          <input type="text" id="accUsername" maxlength="30" placeholder="e.g. 2024-0003" autocomplete="off">
+        </label>
+        <label class="wide">Full name
+          <input type="text" id="accName" maxlength="60" placeholder="e.g. Juan Dela Cruz" autocomplete="off">
+        </label>
+        <label>Password
+          <input type="text" id="accPassword" maxlength="100" placeholder="6+ characters" autocomplete="off">
+        </label>
+      </div>
+      <div class="admin-buttons">
+        <button type="button" id="accSave">Create account</button>
+      </div>
+      <p id="accMessage" role="status"></p>
+      <ul id="accountList"></ul>
+    </section>
+
     <section>
       <div class="section-top">
         <h2>Reservations on <span id="bookingsDate">selected date</span></h2>
@@ -149,6 +178,7 @@
   <script src="js/professor.js"></script>
   <script src="js/admin.js"></script>
   <script src="js/admin-rooms.js"></script>
+  <script src="js/admin-accounts.js"></script>
   <script src="js/chatbot.js"></script>
 </body>
 </html>
