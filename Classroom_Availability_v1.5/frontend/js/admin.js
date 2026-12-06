@@ -73,7 +73,7 @@
     }
     var editing = window.adminEditingId;
     if (editing && !body.booked_by) {
-      say("Please enter who the room is booked for.", false);
+      say("Please enter who the room is reserved for.", false);
       return;
     }
 
