@@ -87,7 +87,7 @@
   avatar.appendChild(avatarImg());
   var title = el("div", "cb-title");
   title.appendChild(el("strong", "", "Jerjer Bot"));
-  title.appendChild(el("span", "", "Ask about rooms & bookings"));
+  title.appendChild(el("span", "", "Ask about rooms & reservation"));
   var newBtn = el("button", "cb-icon-btn");
   newBtn.type = "button";
   newBtn.title = "New chat";
@@ -111,7 +111,7 @@
   var input = el("textarea", "cb-input");
   input.rows = 1;
   input.maxLength = MAX_LEN;
-  input.placeholder = "Ask about rooms, bookings or professors...";
+  input.placeholder = "Ask about rooms, reservations or professors...";
   input.setAttribute("aria-label", "Type your message");
   var sendBtn = el("button", "cb-send");
   sendBtn.type = "submit";
@@ -170,7 +170,7 @@
     drawBubble("bot",
       "Hi " + Auth.user.name + "! I'm the Campus Assistant. I can tell you which classrooms are " +
       "free, what they are being used for, which room suits an activity, where professors are " +
-      "booked, and help you use this website. Tap a question below or type your own.");
+      "reserved, and help you use this website. Tap a question below or type your own.");
   }
 
   function redraw() {
