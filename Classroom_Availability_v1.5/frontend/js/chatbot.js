@@ -86,7 +86,7 @@
   var avatar = el("div", "cb-avatar");
   avatar.appendChild(avatarImg());
   var title = el("div", "cb-title");
-  title.appendChild(el("strong", "", "Jerjer Bot"));
+  title.appendChild(el("strong", "", "Roomi"));
   title.appendChild(el("span", "", "Ask about rooms & reservation"));
   var newBtn = el("button", "cb-icon-btn");
   newBtn.type = "button";
