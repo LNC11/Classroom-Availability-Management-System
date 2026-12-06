@@ -1,5 +1,5 @@
 """Web server for the Campus Portal.
-Serves the files in /frontend and a small JSON API that uses the SQLite database.
+Serves the files in /frontend and a small JSON API that uses SQLite (or Supabase/PostgreSQL when DATABASE_URL is set).
 
     python server.py        (from /backend) then open http://localhost:8000
 """
@@ -223,7 +223,7 @@ class Handler(SimpleHTTPRequestHandler):
             raise ApiError(429, "Too many attempts. Try again in %d seconds." % wait)
 
         row = conn.execute(
-            "SELECT id, password_hash, full_name, role FROM users WHERE username = ?", (username,)
+            "SELECT id, password_hash, full_name, role FROM users WHERE lower(username) = lower(?)", (username,)
         ).fetchone()
         # still hash when the user does not exist so the timing looks the same
         stored = row["password_hash"] if row else db.hash_password("dummy")
@@ -311,7 +311,7 @@ class Handler(SimpleHTTPRequestHandler):
             raise ApiError(400, "Please give a date like 2026-11-24.")
         rows = conn.execute(
             """SELECT b.id, r.name AS room, b.booking_date AS date, b.start_time AS start,
-                      b.end_time AS end, b.booked_by AS name, b.purpose, b.user_id,
+                      b.end_time AS "end", b.booked_by AS name, b.purpose, b.user_id,
                       b.room_id AS room_id
                FROM bookings b JOIN rooms r ON r.id = b.room_id
                WHERE b.booking_date = ? ORDER BY b.start_time""",

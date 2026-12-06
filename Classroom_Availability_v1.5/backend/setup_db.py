@@ -9,7 +9,7 @@ from datetime import timedelta
 
 import db
 
-SCHEMA = os.path.join(db.BASE_DIR, "database", "schema.sql")
+SCHEMA = os.path.join(db.BASE_DIR, "database", "schema_pg.sql" if db.using_postgres() else "schema.sql")
 
 USERS = [
     # username,    password,     full name,       role
@@ -64,11 +64,13 @@ def create_database():
             (room, by, day, start, end, purpose),
         )
     conn.close()
-    print("Database created:", db.DB_PATH)
+    print("Database created:", "Supabase / PostgreSQL" if db.using_postgres() else db.DB_PATH)
 
 
 def migrate():
     """Upgrades an older campus.db: adds the rooms.features column and fills it in."""
+    if db.using_postgres():
+        return                                   # schema_pg.sql is already up to date
     conn = db.get_connection()
     cols = [r["name"] for r in conn.execute("PRAGMA table_info(rooms)")]
     if "features" not in cols:
@@ -79,9 +81,14 @@ def migrate():
 
 
 def setup(reset=False):
-    if reset and os.path.exists(db.DB_PATH):
-        os.remove(db.DB_PATH)
-    if not os.path.exists(db.DB_PATH):
+    if reset:
+        if db.using_postgres():
+            conn = db.get_connection()
+            conn.execute("DROP TABLE IF EXISTS sessions, bookings, rooms, users CASCADE")
+            conn.close()
+        elif os.path.exists(db.DB_PATH):
+            os.remove(db.DB_PATH)
+    if not db.database_exists():
         create_database()
     migrate()
 
