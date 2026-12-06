@@ -208,7 +208,7 @@ function renderRooms() {
       ? (e.next ? "Free until " + e.next.start : "Free for the rest of the day")
       : "Occupied " + e.clash.start + "-" + e.clash.end;
     var action = (free && canBook)
-      ? '<button class="book-btn" data-book="' + e.room.id + '">Book this room</button>'
+      ? '<button class="book-btn" data-book="' + e.room.id + '">Reserve this room</button>'
       : "";
     card.className = "room-card " + (free ? "free" : "taken");
     card.innerHTML =
@@ -234,11 +234,11 @@ function renderBookings() {
   list.innerHTML = "";
 
   if (date === "") {
-    list.innerHTML = '<li class="empty">Choose a date to see its bookings.</li>';
+    list.innerHTML = '<li class="empty">Choose a date to see its reservations.</li>';
     return;
   }
   if (bookings.length === 0) {
-    list.innerHTML = '<li class="empty">No bookings on this date.</li>';
+    list.innerHTML = '<li class="empty">No reservations on this date.</li>';
     return;
   }
 
@@ -249,7 +249,7 @@ function renderBookings() {
     return text.indexOf(term) !== -1;
   });
   if (shown.length === 0) {
-    list.innerHTML = '<li class="empty">No bookings match your search.</li>';
+    list.innerHTML = '<li class="empty">No reservations match your search.</li>';
     return;
   }
 
@@ -267,7 +267,7 @@ function renderBookings() {
           '<button class="cancel-link" data-cancel="' + b.id + '">Remove</button>' +
         "</div>";
     } else if (canBook && b.mine) {
-      actions = '<div class="b-actions"><button class="cancel-link" data-cancel="' + b.id + '">Cancel booking</button></div>';
+      actions = '<div class="b-actions"><button class="cancel-link" data-cancel="' + b.id + '">Cancel reservation</button></div>';
     }
     li.innerHTML =
       '<div class="b-time">' + b.start + "<br>" + b.end + "</div>" +
