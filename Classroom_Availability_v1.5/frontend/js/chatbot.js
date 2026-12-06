@@ -17,10 +17,10 @@
   // quick questions (FAQ): shown in the chat, and again after every reply
   var isStudent = Auth.user.role === "student";
   var SUGGESTIONS = ["Which rooms are free right now?", "Where are the professors right now?",
-                     "Which room can I use for theatre practice?", "What is booked today?"]
+                     "Which room can I use for theatre practice?", "What is reserved today?"]
     .concat(isStudent
-      ? ["Why can't I book a room?"]
-      : ["How do I book a room?", "How do I cancel a booking?"]);
+      ? ["Why can't I reserve a room?"]
+      : ["How do I book a room?", "How do I cancel a reservation?"]);
 
   /* ---------- small helpers ---------- */
 
@@ -86,7 +86,7 @@
   var avatar = el("div", "cb-avatar");
   avatar.appendChild(avatarImg());
   var title = el("div", "cb-title");
-  title.appendChild(el("strong", "", "Campus Assistant"));
+  title.appendChild(el("strong", "", "Jerjer Bot"));
   title.appendChild(el("span", "", "Ask about rooms & bookings"));
   var newBtn = el("button", "cb-icon-btn");
   newBtn.type = "button";
