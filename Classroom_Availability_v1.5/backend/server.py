@@ -29,6 +29,7 @@ failed_logins = {}            # username -> {"tries": n, "locked_until": time}
 failed_lock = threading.Lock()
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+USERNAME_RE = re.compile(r"^[A-Za-z0-9._-]{3,30}$")
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 
@@ -196,6 +197,14 @@ class Handler(SimpleHTTPRequestHandler):
             return self.update_room(conn, user, int(room_match.group(1)))
         if method == "DELETE" and room_match:
             return self.delete_room(conn, user, int(room_match.group(1)))
+        if path == "/api/users":                            # admin: accounts
+            if method == "GET":
+                return self.list_users(conn, user)
+            if method == "POST":
+                return self.create_user(conn, user)
+        user_match = re.match(r"^/api/users/(\d+)$", path)
+        if method == "DELETE" and user_match:
+            return self.delete_user(conn, user, int(user_match.group(1)))
         if method == "GET" and path == "/api/bookings":
             return self.list_bookings(conn, user, query)
         if method == "POST" and path == "/api/bookings":
@@ -243,6 +252,61 @@ class Handler(SimpleHTTPRequestHandler):
             failed_logins.pop(key, None)
         token = make_token(row["id"])
         return {"token": token, "name": row["full_name"], "role": row["role"]}
+
+    # ---------- accounts (admin only) ----------
+    def need_admin(self, user):
+        if user["role"] != "admin":
+            raise ApiError(403, "Only the admin can manage accounts.")
+
+    def list_users(self, conn, user):
+        self.need_admin(user)
+        rows = conn.execute(
+            "SELECT id, username, full_name, role FROM users ORDER BY role, lower(full_name)"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def create_user(self, conn, user):
+        self.need_admin(user)
+        body = self.read_json()
+        username = str(body.get("username", "")).strip()
+        full_name = " ".join(str(body.get("full_name", "")).split())
+        password = str(body.get("password", ""))
+        role = body.get("role")
+        if role not in ("student", "professor"):
+            raise ApiError(400, "Role must be student or professor.")
+        if not USERNAME_RE.match(username):
+            raise ApiError(400, "Username must be 3-30 characters: letters, numbers, dot, dash or underscore.")
+        if not full_name or len(full_name) > 60:
+            raise ApiError(400, "Please enter the full name (up to 60 characters).")
+        if len(password) < 6 or len(password) > 100:
+            raise ApiError(400, "Password must be at least 6 characters.")
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            same = conn.execute("SELECT 1 FROM users WHERE lower(username) = lower(?)", (username,)).fetchone()
+            if same:
+                conn.execute("ROLLBACK")
+                raise ApiError(409, "That username is already taken.")
+            cur = conn.execute(
+                "INSERT INTO users (username, password_hash, full_name, role) VALUES (?, ?, ?, ?)",
+                (username, db.hash_password(password), full_name, role),
+            )
+            conn.execute("COMMIT")
+        except ApiError:
+            raise
+        except Exception:
+            conn.execute("ROLLBACK")
+            raise
+        return {"ok": True, "id": cur.lastrowid, "username": username, "full_name": full_name, "role": role}
+
+    def delete_user(self, conn, user, user_id):
+        self.need_admin(user)
+        row = conn.execute("SELECT role, full_name FROM users WHERE id = ?", (user_id,)).fetchone()
+        if row is None:
+            raise ApiError(404, "Account not found.")
+        if row["role"] == "admin":
+            raise ApiError(403, "Admin accounts cannot be removed here.")
+        conn.execute("DELETE FROM users WHERE id = ?", (user_id,))     # their bookings stay in the list
+        return {"ok": True}
 
     # ---------- chatbot ----------
     def chat(self, conn, user):
