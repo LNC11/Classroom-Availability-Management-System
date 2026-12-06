@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Classroom Availability Checker</title>
+  <title>KDL RoomFinder</title>
   <script src="js/auth.js" data-allow="professor,admin"></script>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="css/classroom.css">
@@ -20,8 +20,8 @@
   </header>
 
   <main>
-    <h2 class="page-title">Find and book a classroom</h2>
-    <p class="page-sub">Search by date, time and capacity, then book an available room.</p>
+    <h2 class="page-title">Find and reserve a classroom</h2>
+    <p class="page-sub">Search by date, time and capacity, then reserve an available room.</p>
 
     <section>
       <h2>When do you need a room?</h2>
@@ -95,7 +95,7 @@
         <label>Date <input type="date" id="adminDate"></label>
         <label>From <input type="time" id="adminStart"></label>
         <label>To <input type="time" id="adminEnd"></label>
-        <label class="wide">Booked for
+        <label class="wide">Reserved for
           <input type="text" id="adminName" maxlength="60" placeholder="e.g. Prof. Reyes or IT Dept.">
         </label>
         <label class="wide">Purpose
@@ -107,7 +107,7 @@
         <button type="button" id="adminReset" class="hidden">Cancel edit</button>
       </div>
       <p id="adminMessage" role="status"></p>
-      <p class="small-text">To edit or remove an entry, use the buttons in the bookings list below.</p>
+      <p class="small-text">To edit or remove an entry, use the buttons in the reserve's list below.</p>
     </section>
 
     <section id="roomsPanel" class="hidden">
@@ -131,7 +131,7 @@
 
     <section>
       <div class="section-top">
-        <h2>Bookings on <span id="bookingsDate">selected date</span></h2>
+        <h2>Reservations on <span id="bookingsDate">selected date</span></h2>
       </div>
       <div class="list-search-wrap">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
