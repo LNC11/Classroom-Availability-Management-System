@@ -20,7 +20,7 @@
                      "Which room can I use for theatre practice?", "What is reserved today?"]
     .concat(isStudent
       ? ["Why can't I reserve a room?"]
-      : ["How do I book a room?", "How do I cancel a reservation?"]);
+      : ["How do I reserve a room?", "How do I cancel a reservation?"]);
 
   /* ---------- small helpers ---------- */
 
