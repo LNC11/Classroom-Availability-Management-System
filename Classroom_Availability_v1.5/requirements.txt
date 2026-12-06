@@ -1,0 +1,1 @@
+psycopg2-binary>=2.9   # only used when DATABASE_URL (Supabase) is set
