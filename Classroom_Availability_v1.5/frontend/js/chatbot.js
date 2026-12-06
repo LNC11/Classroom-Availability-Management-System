@@ -80,7 +80,7 @@
 
   var panel = el("div", "cb-panel");   // a div on purpose: the site styles every <section>
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Campus Assistant chat");
+  panel.setAttribute("aria-label", "Roomi chat");
 
   var head = el("div", "cb-head");
   var avatar = el("div", "cb-avatar");
@@ -168,7 +168,7 @@
 
   function drawWelcome() {
     drawBubble("bot",
-      "Hi " + Auth.user.name + "! I'm the Campus Assistant. I can tell you which classrooms are " +
+      "Hi " + Auth.user.name + "! I'm Roomi. I can tell you which classrooms are " +
       "free, what they are being used for, which room suits an activity, where professors are " +
       "reserved, and help you use this website. Tap a question below or type your own.");
   }
