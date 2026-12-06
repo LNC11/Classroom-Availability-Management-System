@@ -41,9 +41,9 @@ function confirmBooking() {
     purpose: purpose
   }).then(function (res) {
     if (res.ok) {
-      showMessage(roomName + " booked for " + q.date + ", " + q.start + "-" + q.end + ".", true);
+      showMessage(roomName + " reserved for " + q.date + ", " + q.start + "-" + q.end + ".", true);
     } else {
-      showMessage(res.data.error || "Booking failed.", false);
+      showMessage(res.data.error || "Reservation failed.", false);
     }
     closePanel();
     renderAll();
@@ -52,9 +52,9 @@ function confirmBooking() {
 
 function cancelBooking(id) {
   var isAdmin = Auth.user && Auth.user.role === "admin";
-  if (!confirm(isAdmin ? "Remove this entry from the schedule?" : "Cancel this booking?")) return;
+  if (!confirm(isAdmin ? "Remove this entry from the schedule?" : "Cancel this reservation?")) return;
   api("DELETE", "/api/bookings/" + id).then(function (res) {
-    showMessage(res.ok ? (isAdmin ? "Entry removed." : "Booking cancelled.") : (res.data.error || "Could not remove."), res.ok);
+    showMessage(res.ok ? (isAdmin ? "Entry removed." : "Reservation cancelled.") : (res.data.error || "Could not remove."), res.ok);
     if (res.ok && window.adminEditingId == id) window.adminResetForm();
     renderAll();
   }).catch(serverDown);
